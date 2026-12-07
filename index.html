@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rangkum 30 Jurnal Pakai AI (Matriks Literatur) · Jokoding</title>
+  <meta name="description" content="Template matriks literatur (Excel/Sheets) + prompt AI dengan nomor halaman + alur cek anti-ngarang. Gratis dari @jokodingg.">
+  <meta property="og:title" content="Rangkum 30 Jurnal Pakai AI">
+  <meta property="og:description" content="Template matriks literatur + prompt AI + alur cek dari @jokodingg">
+  <style>
+    :root { --oranye: #e58a1f; --hijau: #2e7a00; --hijau2: #44aa00; --biru: #2b7fd4; --gelap: #1f2b3a; --abu: #5b6b7a; --latar: #f4f6f9; --merah: #e5484d; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--latar); color: #1f2933; line-height: 1.65; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px; }
+    header { background: var(--gelap); color: #fff; padding: 40px 0 36px; }
+    header small { color: #ffd400; font-weight: 700; letter-spacing: .5px; }
+    header h1 { font-size: clamp(26px, 6vw, 36px); line-height: 1.2; margin: 6px 0 10px; }
+    header p { color: #d7e2ee; }
+    .tombol { display: inline-block; margin: 16px 10px 0 0; padding: 11px 20px; border-radius: 999px; font-weight: 800; text-decoration: none; font-size: 15px; }
+    .tombol.unduh { background: var(--hijau2); color: #fff; }
+    .tombol.lihat { border: 2px solid #fff; color: #fff; }
+    nav.isi { background: #fff; border-radius: 12px; padding: 14px 18px; margin: 22px 0 0; box-shadow: 0 2px 10px rgba(0,0,0,.05); font-size: 15px; }
+    nav.isi a { color: var(--biru); font-weight: 700; text-decoration: none; }
+    section { background: #fff; border-radius: 14px; padding: 24px 22px; margin: 22px 0; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+    h2 { font-size: 22px; margin-bottom: 12px; }
+    h3 { font-size: 17px; margin: 18px 0 6px; }
+    ol, ul { padding-left: 22px; }
+    li { margin: 8px 0; }
+    code { background: #eef1f5; padding: 2px 6px; border-radius: 5px; font-size: 14px; }
+    .menu { font-weight: 700; color: var(--gelap); }
+    .prompt { background: #0d1117; color: #e6edf3; border-radius: 10px; padding: 16px; margin: 10px 0 6px; white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; line-height: 1.55; }
+    .salin { display: inline-block; margin-bottom: 6px; background: var(--biru); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .salin.ok { background: var(--hijau2); }
+    .catatan { background: #fff8db; border-left: 4px solid #ffd400; padding: 12px 14px; border-radius: 8px; margin-top: 14px; font-size: 15px; }
+    .empat { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .empat div { border-radius: 10px; padding: 10px 12px; color: #fff; font-size: 14.5px; }
+    .empat b { display: block; font-size: 16px; }
+    .tabel { width: 100%; overflow-x: auto; }
+    table { border-collapse: collapse; font-size: 13px; min-width: 620px; }
+    th, td { border: 1px solid #d5dae0; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { color: #fff; }
+    .cek li { list-style: none; margin-left: -22px; padding-left: 28px; position: relative; }
+    .cek li::before { content: "☐"; position: absolute; left: 0; font-size: 18px; line-height: 1.4; color: var(--hijau); }
+    footer { text-align: center; color: var(--abu); font-size: 14px; padding: 10px 0 40px; }
+    footer a { color: var(--biru); font-weight: 700; }
+    @media (max-width: 520px) { section { padding: 20px 16px; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <small>DARI @JOKODINGG · GRATIS</small>
+    <h1>Rangkum 30 Jurnal Pakai AI (Tanpa Dikarang)</h1>
+    <p>Template matriks literatur (Excel / Google Sheets) + 2 prompt AI yang wajib menyebut nomor halaman + alur cek supaya ringkasannya nggak ngarang.</p>
+    <a class="tombol unduh" href="template-matriks-literatur.xlsx" download>⬇ Unduh template matriks (.xlsx)</a>
+    <a class="tombol lihat" href="#contoh">👀 Lihat contoh</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="isi">
+    Isi: <a href="#emas">1. Cari "emasnya"</a> · <a href="#prompt">2. Prompt AI</a> · <a href="#cek">3. Cek anti-ngarang</a> · <a href="#contoh">4. Contoh matriks</a> · <a href="#sheets">5. Pakai di HP</a>
+  </nav>
+
+  <section id="emas">
+    <h2>1. Jangan baca semua, cari "emasnya"</h2>
+    <p>Untuk tinjauan pustaka, dari tiap jurnal kamu cuma butuh 4 hal. Kumpulkan di <b>matriks literatur</b>: 1 baris = 1 jurnal, jadi 30 jurnal bisa dibandingkan dalam satu layar.</p>
+    <div class="empat">
+      <div style="background:#2b7fd4"><b>Tujuan</b>Penelitian ini mau menjawab apa?</div>
+      <div style="background:#44aa00"><b>Metode</b>Caranya: survei, eksperimen, wawancara… berapa sampelnya?</div>
+      <div style="background:#e58a1f"><b>Hasil</b>Temuan utamanya apa?</div>
+      <div style="background:#e5484d"><b>Celah</b>Keterbatasannya apa? Ini calon "kebaruan" penelitianmu.</div>
+    </div>
+    <p class="catatan">Bagian yang paling cepat dibaca: <b>abstrak → metode → hasil → kesimpulan & saran</b>. AI membantu menyaring, tapi kamu tetap perlu membaca bagian penting itu.</p>
+  </section>
+
+  <section id="prompt">
+    <h2>2. Prompt AI siap salin</h2>
+    <p>Pakai di Claude, ChatGPT, atau Gemini. <b>Lampirkan PDF jurnalnya</b> (satu per satu lebih akurat daripada sekaligus banyak).</p>
+
+    <h3>Prompt 1: isi 1 baris matriks dari 1 jurnal</h3>
+    <button class="salin" data-target="p1">📋 Salin prompt 1</button>
+    <div class="prompt" id="p1">Dari PDF jurnal terlampir, isi kolom berikut dalam bentuk tabel 1 baris:
+Penulis (Tahun) | Judul | Tujuan penelitian | Metode | Sampel/data | Hasil utama | Celah/keterbatasan | Halaman bukti
+
+Aturan:
+- Untuk tiap isian, sebutkan NOMOR HALAMAN dan kutip 1 kalimat asli dari jurnal sebagai bukti (taruh di bawah tabel).
+- Hanya gunakan isi dokumen ini. Kalau sebuah informasi tidak ada, tulis "TIDAK DISEBUTKAN". Jangan menebak.
+- Tulis singkat (maksimal 15 kata per kolom), bahasa Indonesia.
+
+Topik penelitianku: [tulis topik skripsimu]
+Di akhir, beri 1 kalimat: apa relevansi jurnal ini dengan topikku.</div>
+
+    <h3>Prompt 2: sintesis dari matriks (setelah 10–30 jurnal terisi)</h3>
+    <button class="salin" data-target="p2">📋 Salin prompt 2</button>
+    <div class="prompt" id="p2">Ini matriks literatur saya (tempel tabelnya di bawah).
+Bantu saya menyusun bahan tinjauan pustaka:
+1. Persamaan temuan antarjurnal (sebut nomor jurnalnya, mis. 1, 4, 7).
+2. Perbedaan hasil/metode dan kemungkinan penyebabnya.
+3. Celah penelitian yang paling sering muncul.
+4. Usulan posisi penelitian saya: celah mana yang bisa saya isi.
+Jangan menambah jurnal atau data yang tidak ada di tabel. Beri dalam bentuk poin, bukan paragraf jadi, karena paragrafnya akan saya tulis sendiri.
+
+MATRIKS:
+[tempel tabel matriks di sini]</div>
+    <p class="catatan">⚠️ Paragraf tinjauan pustaka tetap kamu tulis sendiri dari poin-poin itu, dan cantumkan sitasi ke jurnal aslinya (bukan ke AI). Cek aturan kampusmu soal penggunaan AI.</p>
+  </section>
+
+  <section id="cek">
+    <h2>3. Cek anti-ngarang (wajib)</h2>
+    <p>AI kadang <b>salah baca</b> atau <b>mengarang</b> angka, metode, bahkan judul. Sebelum masuk matriks:</p>
+    <ul class="cek">
+      <li>Buka PDF di <b>halaman yang disebut AI</b>, cari kalimat kutipannya. Ada → ✓. Tidak ada → hapus isiannya.</li>
+      <li>Cek <b>angka</b> (jumlah sampel, persen, tahun) satu per satu. Ini yang paling sering keliru.</li>
+      <li>Cek judul & penulis di <b>Google Scholar</b>, atau DOI-nya di <code>doi.org</code>, supaya jurnalnya benar-benar ada.</li>
+      <li>Isi kolom <b>"Sudah dicek?"</b> di template jadi <b>Ya</b> hanya setelah langkah di atas.</li>
+      <li>Jangan minta AI "carikan 30 jurnal tentang …" lalu langsung dipakai. Cari jurnalnya sendiri (Google Scholar, Garuda, Sinta), baru dirangkum.</li>
+    </ul>
+  </section>
+
+  <section id="contoh">
+    <h2>4. Contoh matriks (data fiktif)</h2>
+    <div class="tabel">
+      <table>
+        <tr><th style="background:#3a3f4a">Jurnal</th><th style="background:#2b7fd4">Tujuan</th><th style="background:#44aa00">Metode</th><th style="background:#e58a1f">Hasil</th><th style="background:#e5484d">Celah</th><th style="background:#5b6b7a">Hlm.</th></tr>
+        <tr><td><b>Sari dkk. (2023)</b></td><td>Mengukur stres mahasiswa tingkat akhir</td><td>Survei, 120 mahasiswa</td><td>Stres naik menjelang tenggat</td><td>Hanya 1 kampus</td><td>2, 4, 7, 9</td></tr>
+        <tr><td><b>Budi (2022)</b></td><td>Uji aplikasi pengingat tugas</td><td>Eksperimen, 60 mahasiswa</td><td>Tepat waktu naik 15%</td><td>Sampel kecil, 1 bulan</td><td>3, 6</td></tr>
+        <tr><td><b>Lee (2024)</b></td><td>Pola belajar kuliah daring</td><td>Wawancara, 15 informan</td><td>3 tipe pola belajar</td><td>Tanpa data kuantitatif</td><td>5, 8</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:10px;font-size:14px;color:#5b6b7a">Template berisi 30 baris, sheet <b>Sintesis</b> (persamaan, perbedaan, celah, posisi penelitianmu), dan sheet <b>Cara pakai</b>.</p>
+    <a class="tombol unduh" href="template-matriks-literatur.xlsx" download style="margin-top:8px">⬇ Unduh template matriks (.xlsx)</a>
+  </section>
+
+  <section id="sheets">
+    <h2>5. Pakai di HP / Google Sheets</h2>
+    <ol>
+      <li>Unduh <code>template-matriks-literatur.xlsx</code>, lalu upload ke <b>Google Drive</b>.</li>
+      <li>Buka → <span class="menu">Buka dengan → Google Spreadsheet</span>.</li>
+      <li>Supaya tersimpan sebagai Sheets: <span class="menu">File → Simpan sebagai Google Spreadsheet</span>.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  Dibuat oleh <a href="https://www.instagram.com/jokodingg/">@jokodingg</a> · <a href="https://jokoding.id">jokoding.id</a><br>
+  Cerita berikutnya: Rekaman Kuliah 2 Jam Jadi 1 Halaman 📝
+</footer>
+
+<script>
+  document.querySelectorAll('.salin').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const t = document.getElementById(b.dataset.target).innerText;
+      try { await navigator.clipboard.writeText(t); }
+      catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
+      const old = b.textContent; b.textContent = '✅ Tersalin!'; b.classList.add('ok');
+      setTimeout(() => { b.textContent = old; b.classList.remove('ok'); }, 1800);
+    });
+  });
+</script>
+</body>
+</html>
